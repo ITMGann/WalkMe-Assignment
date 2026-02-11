@@ -5,7 +5,9 @@ import { HumanPlayer } from './players/humanPlayer.js';
 
 export class GameHelper {
 
-static async choosePlayerType(message: string) {
+  static args: Record<string, string> = {};
+
+  static async choosePlayerType(message: string) {
     const answer = await inquirer.prompt([
       {
         type: 'list',
@@ -19,26 +21,41 @@ static async choosePlayerType(message: string) {
 
   static async chooseHand(message: string) {
     const answer = await inquirer.prompt([
-        {
-          type: 'list',
-          name: 'choice',
-          message,
-          choices: ['Rock', 'Paper', 'Scissors'],
-        },
-      ]);
+      {
+        type: 'list',
+        name: 'choice',
+        message,
+        choices: ['Rock', 'Paper', 'Scissors'],
+      },
+    ]);
     return answer.choice;
   }
 
-  static getValueFromArgs = (key: string) => {
-    /*
-    TODO: complete this function to return the value of the key from the process.argv array
-    */
-      return undefined;
+  static buildArgs() {
+    for (const arg of process.argv) {
+      if (arg.includes("=")) {
+        const [key, value] = arg.split("=");
+        // console.log(`key = ${key}, value = ${value}`);
+        GameHelper.args[key] = value;
+      }
+    }
+  }
+
+  static getValueFromArgs(key: string) {
+
+    if (Object.keys(GameHelper.args).length === 0) {
+      GameHelper.buildArgs();
+    }
+
+    // console.log(`getValueFromArgs: key = ${key}, args[key] = ${GameHelper.args[key]}`);
+
+    return GameHelper.args[key];
   };
 
   // TODO : Add a Hand type with "Rock", "Paper", "Scissors" as the only possible values.
-  static compareHands = (hand1, hand2) => {
-    console.log(`hand1 = ${hand1}, hand2 = ${hand2}`);
+  static compareHands (hand1: string, hand2: string) {
+
+    // console.log(`hand1 = ${hand1}, hand2 = ${hand2}`);
     if (hand1 === hand2) {
       return 0;
     }
@@ -61,8 +78,9 @@ static async choosePlayerType(message: string) {
     return 0;
   }
 
-  static createPlayer = (playerType: string): Player | undefined => {
+  static createPlayer (playerType: string): Player | undefined {
 
+    // TODO : Either create a PlayerType type, or convert to lower case if we want case insensitivity.
     //switch (playerType.toLowerCase()) {
     switch (playerType) {
       case "Human":

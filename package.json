@@ -9,8 +9,12 @@
     "runGame": "yarn buildGame && node dist/src/index.js",
 
     "runGameVsHuman": "yarn runGame player1Type=Human player2Type=Human",
-    "runGameVsBot": "yarn runGame player1Type=Human player2Type=CPU", 
-    "runGameVsMonkey": "yarn runGame player1Type=Human player2Type=Monkey"
+    "runGameVsBot": "yarn runGame player1Type=Human player2Type=Cpu",
+    "runGameVsMonkey": "yarn runGame player1Type=Human player2Type=Monkey",
+
+    "runGameBots": "yarn runGame player1Type=Cpu player2Type=Cpu",
+    "runGameBots4Hands": "yarn runGame player1Type=Cpu player2Type=Cpu numberOfHands=4",
+    "runGameBots4Rounds": "yarn runGame player1Type=Cpu player2Type=Cpu numberOfRounds=4"
   },
   "dependencies": {
     "inquirer": "^9.2.12"

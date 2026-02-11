@@ -18,6 +18,12 @@ const startGame = async (player1Type: string, player2Type: string, numberOfRound
   const player1 = GameHelper.createPlayer(player1Type);
   const player2 = GameHelper.createPlayer(player2Type);
 
+  if (player1 === undefined || player2 === undefined) {
+    console.error(`Couldn't create both players. player1Type=${player1Type}, player2Type=${player2Type}. Exiting the game.`);
+
+    return;
+  }
+
   let countRoundsWonByPlayer1 = 0;
   let countRoundsWonByPlayer2 = 0;
 
@@ -34,7 +40,7 @@ const startGame = async (player1Type: string, player2Type: string, numberOfRound
     let countHandsTied = 0;
     for (let indexHand = 0; indexHand < numberOfHands; ++indexHand) {
       const result = GameHelper.compareHands(player1Hands[indexHand], player2Hands[indexHand]);
-      //console.log(`compareHands result = ${result}`);
+      console.log(`compareHands result = ${result}`);
       if (result > 0) {
         ++countHandsWonByPlayer1;
       } else if (result == 0) {
@@ -54,7 +60,7 @@ const startGame = async (player1Type: string, player2Type: string, numberOfRound
       winnerMessage = "It's a tie!";
     }
 
-    console.log(`The outcome of round #${indexRound} is: ${winnerMessage}`);
+    console.log(`The outcome of round #${indexRound} is: ${winnerMessage}\n`);
   }
 
   // TODO : Refactor this code into a sub-function.
@@ -67,7 +73,7 @@ const startGame = async (player1Type: string, player2Type: string, numberOfRound
     winnerMessage = "It's a tie!";
   }
 
-  console.log(`The outcome of the entire game is: ${winnerMessage}`);
+  console.log(`The outcome of the entire game is: ${winnerMessage}\n`);
 }
 
 run();
