@@ -1,4 +1,7 @@
 import inquirer from "inquirer";
+import { Player } from './players/playerInterface.js'
+import { CpuPlayer } from './players/cpuPlayer.js';
+import { HumanPlayer } from './players/humanPlayer.js';
 
 export class GameHelper {
 
@@ -35,7 +38,7 @@ static async choosePlayerType(message: string) {
 
   // TODO : Add a Hand type with "Rock", "Paper", "Scissors" as the only possible values.
   static compareHands = (hand1, hand2) => {
-    //console.log(`hand1 = ${hand1}, hand2 = ${hand2}`);
+    console.log(`hand1 = ${hand1}, hand2 = ${hand2}`);
     if (hand1 === hand2) {
       return 0;
     }
@@ -56,5 +59,20 @@ static async choosePlayerType(message: string) {
     //        value/s. After adding the Hand type, it will be possible to remove this, if we
     //        disable running with type errors.
     return 0;
+  }
+
+  static createPlayer = (playerType: string): Player | undefined => {
+
+    //switch (playerType.toLowerCase()) {
+    switch (playerType) {
+      case "Human":
+        return new HumanPlayer();
+
+      case "Cpu":
+        return new CpuPlayer();
+
+      default:
+        return undefined;
+    }
   }
 }

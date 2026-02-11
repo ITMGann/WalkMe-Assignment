@@ -1,5 +1,4 @@
 import { GameHelper } from './gameHelper.js';
-import { HumanPlayer } from './players/humanPlayer.js';
 
 const run = async () => {
   const numberOfHands = Number(GameHelper.getValueFromArgs('numberOfHands') || 3);
@@ -13,9 +12,11 @@ const run = async () => {
   console.log('Thanks for playing! Goodbye.');
 };
 
-const startGame = async (player1Type, player2Type, numberOfRounds, numberOfHands) => {
-  const player1 = new HumanPlayer();
-  const player2 = new HumanPlayer();
+const startGame = async (player1Type: string, player2Type: string, numberOfRounds: number, numberOfHands: number) => {
+
+  // console.log(`player1Type = ${player1Type}, player2Type = ${player2Type}`)
+  const player1 = GameHelper.createPlayer(player1Type);
+  const player2 = GameHelper.createPlayer(player2Type);
 
   let countRoundsWonByPlayer1 = 0;
   let countRoundsWonByPlayer2 = 0;
@@ -24,6 +25,9 @@ const startGame = async (player1Type, player2Type, numberOfRounds, numberOfHands
     console.log(`Round ${indexRound + 1}/${numberOfRounds}:`);
     const player1Hands = await player1.getHands(numberOfHands);
     const player2Hands = await player2.getHands(numberOfHands);
+
+    console.log(`Player1 hands: ${player1Hands}`)
+    console.log(`Player2 hands: ${player2Hands}`)
 
     // TODO : Refactor this code into sub-functions.
     let countHandsWonByPlayer1 = 0;
