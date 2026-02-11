@@ -1,0 +1,26 @@
+Some General Notes
+==================
+- I didn't have an environment ready for TS development. While I was able to set one up, it of course took some time.
+- I preferred to concentrate on implementing the code. If I'd had more time, I would have improved it with refactoring, adding types (e.g., for the possible values of player types), etc. I left TODOs for some of the things I thought needed improving.
+As I have much more experience in C#, I could have produced more and better code with it in the same amount of time that I had. It will come for TS as well :)
+- I didn't have time to implement 11.
+- Regarding part four - I would have tried to add it quickly (as I was running out of time), but I wasn't sure what it meant exactly - to draw the same hand for all the hands per round ?
+
+
+Disucssions
+===========
+Part One
+--------
+7. To improve the Human vs Human gameplay:
+   * I would add some print outs of the result for each hand (i.e., who won).
+   * Also, some people try to learn how others think and try to anticipate what hand they will play next. If we select all hands in advance, it's not possible to change our choices based on previous results.
+   * Currently, the second player can simply see the hands that the first player has chosen. While it's good for debugging, it's of course not ideal for a real game.
+
+8. a. A crash is caused by an unhandled exception. We should catch the exceptions. Then, we can decide whether the program can go on or not. But even if it doesn't, this way we can notify the user what's wrong, close any resources if needed, and exit gracefully.
+   b. If by "closed" we mean crashed, as we said - we need to catch it, exit gracefully, etc. If we mean the user closed the window, we can try to register for this event and perform cleanup if necessary.
+
+Part Three
+----------
+11. c. i. I'm not sure how we can get the final result without going through the hands and compare them, and I ran out of time to keep thinking about it. I'd be happy to discuss this as I'm curious to know.
+
+Thanks you
