@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@types/inquirer": "^9.0.7",
+    "@types/node": "18",
     "tsc": "2.0.4",
     "typescript": "5.1.6"
   }
